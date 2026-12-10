@@ -7,15 +7,9 @@ rechawk-mcp is the [MCP](https://modelcontextprotocol.io) server inside
 while it records. Connect it once, and your AI assistant can search every recording, read
 transcripts with speaker names and AI notes, and point you to the moment something was said.
 
-An example:
+![Claude answering "What did the team decide in the onboarding weekly sync?" from a RecHawk recording, with decisions, owners, due dates and the time each was said](docs/images/claude-answer.png)
 
-```
-You:     What did we promise the client in Wednesday's meeting?
-Claude:  Two things. Ship the export fix by Friday (Client sync, 12:04),
-         and send the revised quote after legal reviews it (Client sync, 31:40).
-```
-
-Each time in the answer is a link. Click it and RecHawk plays that moment.
+*Claude desktop answering from a recorded meeting. Times come back as links: click one and RecHawk plays that moment.*
 
 ## What you can ask
 
@@ -102,6 +96,28 @@ Swift 6 and macOS (Command Line Tools are enough). No dependencies.
 ./test.sh                     # tests
 .build/rechawk-mcp --data ~/path/to/RecHawk-data   # read another data folder
 ```
+
+## About RecHawk
+
+[RecHawk](https://rechawk.com/) records your screen with your Mac's sound and your microphone, with
+no BlackHole or other audio driver to install. It transcribes on your Mac while it records, in 30
+languages and accents, and writes notes where every point links back to what was said.
+
+![RecHawk's New Recording page: Watch a Talk, Join a Call or In the Room, with live sound meters](docs/images/rechawk-record.png)
+*Pick what you're recording, check both sound meters, start.*
+
+![A RecHawk summary point opened to show the sentences it came from, with Listen Again](docs/images/rechawk-notes-source.png)
+*Click a point in the notes to read and hear what was actually said.*
+
+![Slides RecHawk caught from a lecture, each with its time](docs/images/rechawk-slides.png)
+*Slides are saved when the screen changes, and their text is read on your Mac.*
+
+- Recording and transcripts are free, with no time limit. Your first 5 recordings get every Pro feature.
+- AI notes run on your own AI account or on a free on-device model.
+- Pro is a one-time purchase: [see pricing](https://rechawk.com/#pricing).
+- macOS 26 or later, Apple silicon.
+
+[Download RecHawk for Mac](https://rechawk.com/download)
 
 ## License
 

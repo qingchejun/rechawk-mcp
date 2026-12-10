@@ -137,7 +137,7 @@ let tests: [(String, () -> Void)] = [
         expect(s.contains("https://rechawk.com/open#2026-12-01_100000&t=12"), "moment link points at the matching line: \(s)")
         expect(s.contains("Ben: The marketing budget"), "speaker name in passage")
         let zh = t.call("search_recordings", ["query": "注意力"]).text
-        expect(zh.contains("Transformer lecture") && zh.contains("at 1:10") && zh.contains("open#2026-12-05_090000&t=70"), "Chinese search links to the matching line: \(zh)")
+        expect(zh.contains("Transformer lecture") && zh.contains("at [1:10](") && zh.contains("open#2026-12-05_090000&t=70)"), "Chinese search links to the matching line: \(zh)")
         let none = t.call("search_recordings", ["query": "giraffe"]).text
         expect(none.contains("Nothing readable matched"), "no match message")
         expect(t.call("search_recordings", ["query": "  "]).isError, "empty query is an error")

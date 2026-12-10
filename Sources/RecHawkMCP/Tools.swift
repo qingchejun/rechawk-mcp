@@ -31,8 +31,9 @@ struct Tools {
     static let instructions = """
     RecHawk records talks, classes, meetings and videos on this Mac and transcribes them. These tools read \
     the user's recordings. Search first, then read the parts you need. When you answer, name the recording \
-    and the time, and give the link that comes with each result, written as a Markdown link, so the user \
-    can play that moment. Search terms match words literally: if a search finds little, try other words, \
+    and write every time as a Markdown link to that moment, like [12:34](http://127.0.0.1:47823/open?r=ID&t=754): \
+    copy the links the tools give, or build one from the template they show (t is in seconds). Clicking it \
+    plays that moment in RecHawk, so never leave a time as plain text. Search terms match words literally: if a search finds little, try other words, \
     synonyms, and the language the recording was made in (many users record in Chinese and English). \
     Some recordings may need RecHawk Pro to read; when a tool says so, tell the user plainly. \
     The links may not open from a chat app's built-in browser; when the user wants to play or jump to a \
@@ -238,7 +239,7 @@ struct Tools {
                 lines.append("   " + excerpt(p.text, query: query, limit: 700))
             } else {
                 let hit = p.hitTime(query)
-                lines.append("\(shown). \"\(r.title)\" (id: \(r.id), \(date(r.createdAt))) at \(clock(hit)) (passage \(clock(p.start))–\(clock(p.end))): \(link(r.id, hit))")
+                lines.append("\(shown). \"\(r.title)\" (id: \(r.id), \(date(r.createdAt))) at [\(clock(hit))](\(link(r.id, hit))) (passage \(clock(p.start))–\(clock(p.end)))")
                 lines.append("   " + excerpt(p.text, query: query, limit: 900))
             }
         }
@@ -258,7 +259,7 @@ struct Tools {
         let end = time(args["to"]) ?? .infinity
         var lines = ["\"\(r.title)\" (id: \(r.id), \(date(r.createdAt)), \(length(r.duration)))"]
         if !r.speakers.isEmpty { lines.append("Speakers: \(r.speakers.joined(separator: ", "))") }
-        lines.append("Link to any moment: \(link(r.id, start)) (change t= to the seconds you want)")
+        lines.append("Link to any moment: [\(clock(start))](\(link(r.id, start))) (change t= to the seconds; write each time you cite as a link like this)")
         lines.append("")
         var used = lines.joined(separator: "\n").count
         var lastSpeaker: String?
