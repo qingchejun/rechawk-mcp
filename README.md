@@ -97,6 +97,13 @@ Swift 6 and macOS (Command Line Tools are enough). No dependencies.
 .build/rechawk-mcp --data ~/path/to/RecHawk-data   # read another data folder
 ```
 
+## Try it on Glama
+
+[![RecHawk MCP server](https://glama.ai/mcp/servers/qingchejun/rechawk-mcp/badges/card.svg)](https://glama.ai/mcp/servers/qingchejun/rechawk-mcp)
+
+RecHawk's [listing on Glama](https://glama.ai/mcp/servers/qingchejun/rechawk-mcp) shows every tool and its quality score.
+The server reads recordings made by the RecHawk app, so it runs on your Mac rather than in the browser.
+
 ## About RecHawk
 
 [RecHawk](https://rechawk.com/) records your screen with your Mac's sound and your microphone, with
